@@ -76,6 +76,17 @@ app.get("/api/listings/popular", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET listings that include Wifi as an amenity
+app.get("/api/listings/wifi", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { amenities: "Wifi" };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
