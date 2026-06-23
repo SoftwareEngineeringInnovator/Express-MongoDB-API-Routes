@@ -43,6 +43,17 @@ app.get("/api/listings/apartments", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET listings with a price less than or equal to 100
+app.get("/api/listings/budget", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { price: { $lte: 100 } };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
