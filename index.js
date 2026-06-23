@@ -114,6 +114,17 @@ app.put("/api/listings/:id/cleaning-fee", async (req, res) => {
   res.status(200).json(result);
 });
 
+// DELETE route for removing one listing by id
+app.delete("/api/listings/:id", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const result = await collection.deleteOne(query);
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
