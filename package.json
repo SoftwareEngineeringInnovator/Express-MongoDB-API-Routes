@@ -1,0 +1,18 @@
+{
+  "name": "express-mongodb-api-routes",
+  "version": "1.0.0",
+  "description": "Express and MongoDB API routes lab",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Software Engineering Innovator",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongodb": "^7.3.0"
+  }
+}
