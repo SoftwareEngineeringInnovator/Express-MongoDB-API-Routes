@@ -54,6 +54,17 @@ app.get("/api/listings/budget", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET listings that can fit a family or small group
+app.get("/api/listings/family-size", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { accommodates: { $gte: 4 } };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
