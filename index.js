@@ -65,6 +65,21 @@ app.get("/api/listings/family-size", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET one listing by id
+app.get("/api/listings/:id", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const result = await collection.findOne(query);
+
+  if (result) {
+    res.status(200).json(result);
+  } else {
+    res.status(404).json({ error: "No listing found with that id" });
+  }
+});
+
 // PUT route for updating the house rules for one listing
 app.put("/api/listings/:id/house-rules", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
