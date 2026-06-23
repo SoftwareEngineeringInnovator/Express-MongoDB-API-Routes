@@ -65,6 +65,23 @@ app.get("/api/listings/family-size", async (req, res) => {
   res.status(200).json(result);
 });
 
+// PUT route for updating the house rules for one listing
+app.put("/api/listings/:id/house-rules", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const updates = {
+    $set: {
+      house_rules: req.body.house_rules,
+    },
+  };
+
+  const result = await collection.updateOne(query, updates);
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
