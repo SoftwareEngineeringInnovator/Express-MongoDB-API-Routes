@@ -43,7 +43,7 @@ app.get("/api/listings/apartments", async (req, res) => {
   res.status(200).json(result);
 });
 
-// GET listings with a price less than or equal to 100
+// GET listings with a price less than or equal to 200
 app.get("/api/listings/budget", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
 
@@ -59,6 +59,17 @@ app.get("/api/listings/family-size", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
 
   const query = { accommodates: { $gte: 4 } };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
+// GET listings with more than 50 reviews
+app.get("/api/listings/popular", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { number_of_reviews: { $gt: 50 } };
 
   const result = await collection.find(query).limit(10).toArray();
 
