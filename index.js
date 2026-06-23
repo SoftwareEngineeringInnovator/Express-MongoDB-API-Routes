@@ -32,6 +32,17 @@ app.get("/api/test-db", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET all listings where the property type is Apartment
+app.get("/api/listings/apartments", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { property_type: "Apartment" };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
