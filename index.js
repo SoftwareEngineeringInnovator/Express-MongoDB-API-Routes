@@ -97,6 +97,23 @@ app.put("/api/listings/:id/house-rules", async (req, res) => {
   res.status(200).json(result);
 });
 
+// PUT route for updating the cleaning fee for one listing
+app.put("/api/listings/:id/cleaning-fee", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const updates = {
+    $set: {
+      cleaning_fee: req.body.cleaning_fee,
+    },
+  };
+
+  const result = await collection.updateOne(query, updates);
+
+  res.status(200).json(result);
+});
+
 // start the server
 app.listen(port, () => {
   console.log("Listening on port: " + port);
