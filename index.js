@@ -47,7 +47,7 @@ app.get("/api/listings/apartments", async (req, res) => {
 app.get("/api/listings/budget", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
 
-  const query = { price: { $lte: 100 } };
+  const query = { price: { $lte: 200 } };
 
   const result = await collection.find(query).limit(10).toArray();
 
@@ -97,15 +97,32 @@ app.put("/api/listings/:id/house-rules", async (req, res) => {
   res.status(200).json(result);
 });
 
-// PUT route for updating the cleaning fee for one listing
-app.put("/api/listings/:id/cleaning-fee", async (req, res) => {
+// PUT route for updating the house rules for one listing
+app.put("/api/listings/:id/rules", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
 
   const query = { _id: req.params.id };
 
   const updates = {
     $set: {
-      cleaning_fee: req.body.cleaning_fee,
+      house_rules: req.body.house_rules,
+    },
+  };
+
+  const result = await collection.updateOne(query, updates);
+
+  res.status(200).json(result);
+});
+
+// PUT route for increasing the cleaning fee by 20
+app.put("/api/listings/:id/increase-cleaning", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const updates = {
+    $inc: {
+      cleaning_fee: 20,
     },
   };
 
