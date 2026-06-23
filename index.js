@@ -4,6 +4,9 @@ import "dotenv/config";
 // bring in express
 import express from "express";
 
+// bring in our database instance
+import db from "./db.js";
+
 // create our express app
 const app = express();
 
@@ -18,6 +21,15 @@ app.get("/", (req, res) => {
   res.status(200).json({
     message: "Express and MongoDB API Routes server is running",
   });
+});
+
+// test route to confirm MongoDB is connected
+app.get("/api/test-db", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const result = await collection.findOne();
+
+  res.status(200).json(result);
 });
 
 // start the server
