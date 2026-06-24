@@ -123,6 +123,21 @@ app.get("/api/listings/count", async (req, res) => {
   });
 });
 
+// GET listings where property type is Apartment or Condominium
+app.get("/api/listings/search-type", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = {
+    $or: [
+      { property_type: "Apartment" },
+      { property_type: "Condominium" },
+    ],
+  };
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
