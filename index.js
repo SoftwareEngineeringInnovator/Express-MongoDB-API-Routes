@@ -138,6 +138,21 @@ app.get("/api/listings/search-type", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET listings where price is less than 200 and bedrooms are 2 or more
+app.get("/api/listings/search-advanced", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = {
+    $and: [
+      { price : { $lt: 200 } },
+      { bedrooms: { $gte: 2} },
+    ],
+  };
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
