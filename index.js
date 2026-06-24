@@ -189,6 +189,22 @@ app.put("/api/listings/:id/increase-cleaning", async (req, res) => {
   res.status(200).json(result);
 });
 
+// PATCH route for reducing availability by 1 for all listings
+app.patch("/api/listings/reduce-availability", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = {};
+
+  const updates = {
+    $inc: {
+      availability_365: -1,
+    },
+  };
+  const result = await collection.updateMany(query, updates);
+
+  res.status(200).json(result);
+});
+
 // PATCH route for increasing the review count by 1
 app.patch("/api/listings/:id/review-count", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
