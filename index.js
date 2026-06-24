@@ -112,6 +112,20 @@ app.get("/api/listings/count", async (req, res) => {
   });
 });
 
+// GET count of listings with 2 or more beds
+app.get("/api/listings/count/multi-bed", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { beds: { $gte: 2 } };
+
+  const count = await collection.countDocuments(query);
+
+  res.status(200).json({
+    beds: "2 or more",
+    count: count,
+  });
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
