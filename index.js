@@ -98,31 +98,28 @@ app.get("/api/listings/recent-reviews", async (req, res) => {
   res.status(200).json(result);
 });
 
-// GET count of apartment listings
-app.get("/api/listings/count", async (req, res) => {
-  const collection = db.collection("listingsAndReviews");
-
-  const query = { property_type: "Apartment" };
-
-  const count = await collection.countDocuments(query);
-
-  res.status(200).json({
-    property_type: "Apartment",
-    count: count,
-  });
-});
-
 // GET count of listings with 2 or more beds
 app.get("/api/listings/count/multi-bed", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
 
-  const query = { beds: { $gte: 2 } };
+  const query = { beds: { $gte: 1 } };
 
   const count = await collection.countDocuments(query);
 
   res.status(200).json({
-    beds: "2 or more",
+    beds: "1 or more",
     count: count,
+  });
+});
+
+// GET total number of listings
+app.get("/api/listings/count", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const totalListings = await collection.countDocuments();
+
+  res.status(200).json({
+    totalListings: totalListings,
   });
 });
 
@@ -191,6 +188,22 @@ app.put("/api/listings/:id/increase-cleaning", async (req, res) => {
 
   res.status(200).json(result);
 });
+
+// PATCH route for increasing the review count by 1
+app.patch("/api/listings/:id/review-count", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { _id: req.params.id };
+
+  const updates = {
+    $inc: {
+      number_of_reviews: 1,
+    },
+  };
+  const result = await collection.updateOne(query, updates);
+
+  res.status(200).json(result);
+})
 
 // DELETE route for removing one listing by id
 app.delete("/api/listings/:id", async (req, res) => {
