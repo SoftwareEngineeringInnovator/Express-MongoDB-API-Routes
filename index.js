@@ -160,7 +160,18 @@ app.get("/api/listings/cheapest", async (req, res) => {
   const result = await collection.find().sort({ price: 1}).limit(5).toArray();
 
   res.status(200).json(result);
-})
+});
+
+// GET listings where accommodates is greater than 2 and limit to 10 results
+app.get("/api/listings/large-capacity", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { accommodates: { $gt: 2 } };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
 
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
