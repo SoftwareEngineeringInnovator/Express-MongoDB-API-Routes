@@ -153,6 +153,15 @@ app.get("/api/listings/search-advanced", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET the first 5 listings sorted by price from lowest to highest
+app.get("/api/listings/cheapest", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const result = await collection.find().sort({ price: 1}).limit(5).toArray();
+
+  res.status(200).json(result);
+})
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
