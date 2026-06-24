@@ -87,6 +87,17 @@ app.get("/api/listings/wifi", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET listings where the last review date is after January 1st, 2019
+app.get("/api/listings/recent-reviews", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { last_review: { $gt: new Date("2019-01-01") } };
+
+  const result = await collection.find(query).limit(10).toArray();
+
+  res.status(200).json(result);
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
