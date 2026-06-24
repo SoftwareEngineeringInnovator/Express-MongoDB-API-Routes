@@ -98,6 +98,20 @@ app.get("/api/listings/recent-reviews", async (req, res) => {
   res.status(200).json(result);
 });
 
+// GET count of apartment listings
+app.get("/api/listings/count", async (req, res) => {
+  const collection = db.collection("listingsAndReviews");
+
+  const query = { property_type: "Apartment" };
+
+  const count = await collection.countDocuments(query);
+
+  res.status(200).json({
+    property_type: "Apartment",
+    count: count,
+  });
+});
+
 // GET one listing by id
 app.get("/api/listings/:id", async (req, res) => {
   const collection = db.collection("listingsAndReviews");
